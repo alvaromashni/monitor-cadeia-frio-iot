@@ -1,0 +1,31 @@
+# Infraestrutura local do servidor.
+#   docker compose up -d            -> PostgreSQL (obrigatório)
+#   docker compose --profile local up -d -> PostgreSQL + Mosquitto (broker local, só para testes sem o Wokwi)
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: coldchain-postgres
+    environment:
+      POSTGRES_DB: coldchain
+      POSTGRES_USER: coldchain
+      POSTGRES_PASSWORD: coldchain
+    ports:
+      - "5432:5432"
+    volumes:
+      - dados-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U coldchain"]
+      interval: 5s
+      retries: 10
+
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: coldchain-mosquitto
+    profiles: ["local"]
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+
+volumes:
+  dados-postgres:

@@ -1,0 +1,5 @@
+# Bibliotecas usadas pelo firmware (o Wokwi instala automaticamente a partir deste arquivo)
+OneWire
+DallasTemperature
+PubSubClient
+ArduinoJson

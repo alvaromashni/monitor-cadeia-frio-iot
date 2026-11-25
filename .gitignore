@@ -1,0 +1,16 @@
+# Java / Maven
+backend/target/
+*.class
+# IDEs
+.idea/
+.vscode/
+*.iml
+# Python
+__pycache__/
+.venv/
+# Sistema
+.DS_Store
+Thumbs.db
+# Firmware compilado (Wokwi para VS Code / PlatformIO)
+.pio/
+build/

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cadeia de Frio — Painel</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<style>
+  :root { --fundo:#f4f6f8; --cartao:#fff; --texto:#1d2733; --sutil:#66727f; --borda:#dde3e9;
+          --ok:#1f9d55; --alerta:#d64545; --aviso:#d98c1f; --azul:#2563c9; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--fundo); color:var(--texto); }
+  header { padding:18px 24px; background:#fff; border-bottom:1px solid var(--borda); display:flex; align-items:baseline; gap:16px; flex-wrap:wrap; }
+  header h1 { font-size:20px; margin:0; }
+  header span { color:var(--sutil); font-size:14px; }
+  main { max-width:1180px; margin:0 auto; padding:20px 16px 40px; display:grid; gap:16px; grid-template-columns: repeat(12, 1fr); }
+  .cartao { background:var(--cartao); border:1px solid var(--borda); border-radius:10px; padding:16px; }
+  .c4 { grid-column: span 4; } .c8 { grid-column: span 8; } .c12 { grid-column: span 12; } .c6 { grid-column: span 6; }
+  @media (max-width: 860px) { .c4, .c8, .c6 { grid-column: span 12; } }
+  h2 { font-size:14px; text-transform:uppercase; letter-spacing:.04em; color:var(--sutil); margin:0 0 12px; }
+  .estado { font-size:28px; font-weight:700; }
+  .estado.NORMAL { color:var(--ok); } .estado.PORTA_ABERTA { color:var(--aviso); }
+  .estado.TEMP_ALTA, .estado.TEMP_BAIXA, .estado.OFFLINE { color:var(--alerta); }
+  .linha { display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px dashed var(--borda); font-size:15px; }
+  .linha:last-child { border-bottom:0; }
+  .temp { font-size:44px; font-weight:700; }
+  button { font:inherit; padding:9px 14px; border-radius:8px; border:1px solid var(--borda); background:#fff; cursor:pointer; margin:0 8px 8px 0; }
+  button:hover { border-color:var(--azul); color:var(--azul); }
+  button.perigo:hover { border-color:var(--alerta); color:var(--alerta); }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:left; padding:7px 6px; border-bottom:1px solid var(--borda); }
+  th { color:var(--sutil); font-weight:600; }
+  .vazio { color:var(--sutil); font-size:14px; }
+  .tag { display:inline-block; padding:2px 8px; border-radius:20px; font-size:12px; font-weight:600; }
+  .tag.aberto { background:#fde8e8; color:var(--alerta); } .tag.resolvido { background:#e5f5ec; color:var(--ok); }
+  #log { font-family: ui-monospace, Consolas, monospace; font-size:13px; background:#0f1720; color:#cfe3ff; border-radius:8px; padding:10px; height:120px; overflow:auto; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Monitor da cadeia de frio de vacinas</h1>
+  <span id="dispositivo">aguardando dispositivo…</span>
+</header>
+<main>
+  <section class="cartao c4">
+    <h2>Agora</h2>
+    <div class="temp" id="temp">-- °C</div>
+    <div class="estado" id="estado">—</div>
+    <div class="linha"><span>Porta</span><b id="porta">—</b></div>
+    <div class="linha"><span>Refrigeração de emergência (relé)</span><b id="rele">—</b></div>
+    <div class="linha"><span>Conexão</span><b id="online">—</b></div>
+    <div class="linha"><span>Última leitura</span><b id="ultima">—</b></div>
+  </section>
+
+  <section class="cartao c8">
+    <h2>Temperatura — últimos 30 minutos</h2>
+    <canvas id="grafico" height="120"></canvas>
+  </section>
+
+  <section class="cartao c6">
+    <h2>Comandos MQTT (teste dos atuadores)</h2>
+    <button onclick="comando('rele','testar')">Testar relé</button>
+    <button onclick="comando('buzzer','testar')">Testar buzzer</button>
+    <button onclick="comando('led','testar')">Testar LED</button>
+    <button onclick="comando('buzzer','silenciar')">Silenciar alarme (5 min)</button>
+    <div id="log"></div>
+  </section>
+
+  <section class="cartao c6">
+    <h2>Alertas</h2>
+    <div id="alertas" class="vazio">Nenhum alerta.</div>
+  </section>
+
+  <section class="cartao c6">
+    <h2>Excursões registradas</h2>
+    <div id="excursoes" class="vazio">Nenhuma excursão.</div>
+  </section>
+
+  <section class="cartao c6">
+    <h2>Tempos de resposta medidos</h2>
+    <div id="resumo" class="vazio">Nenhuma medição.</div>
+    <p style="margin:12px 0 0">
+      <button onclick="location.href='/api/medicoes/csv'">Baixar CSV</button>
+      <button class="perigo" onclick="limparMedicoes()">Limpar medições</button>
+    </p>
+  </section>
+</main>
+
+<script>
+let deviceId = null;
+const fmtHora = iso => iso ? new Date(iso).toLocaleTimeString('pt-BR') : '—';
+const fmtData = iso => iso ? new Date(iso).toLocaleString('pt-BR') : '—';
+const json = r => r.ok ? r.json() : Promise.reject(r);
+
+const grafico = new Chart(document.getElementById('grafico'), {
+  type: 'line',
+  data: { labels: [], datasets: [
+    { label: 'Temperatura (°C)', data: [], borderColor: '#2563c9', backgroundColor: '#2563c9', tension: .25, pointRadius: 0, borderWidth: 2 },
+    { label: '+8 °C', data: [], borderColor: '#d64545', borderDash: [6,4], pointRadius: 0, borderWidth: 1 },
+    { label: '+2 °C', data: [], borderColor: '#d64545', borderDash: [6,4], pointRadius: 0, borderWidth: 1 }
+  ]},
+  options: { animation: false, scales: { y: { suggestedMin: -2, suggestedMax: 14, title: { display: true, text: '°C' } } },
+             plugins: { legend: { display: true } } }
+});
+
+function registrar(texto) {
+  const log = document.getElementById('log');
+  log.textContent = `[${new Date().toLocaleTimeString('pt-BR')}] ${texto}\n` + log.textContent;
+}
+
+async function atualizar() {
+  const dispositivos = await fetch('/api/dispositivos').then(json).catch(() => []);
+  if (!dispositivos.length) return;
+  const d = dispositivos[0];
+  deviceId = d.externalId;
+  document.getElementById('dispositivo').textContent = `dispositivo: ${deviceId}`;
+  document.getElementById('online').textContent = d.online ? 'online' : 'OFFLINE';
+
+  const leituras = await fetch(`/api/dispositivos/${deviceId}/leituras?minutos=30`).then(json).catch(() => []);
+  if (leituras.length) {
+    const u = leituras[leituras.length - 1];
+    document.getElementById('temp').textContent = u.tempC == null ? 'falha' : `${u.tempC.toFixed(1)} °C`;
+    const est = d.online ? u.estado : 'OFFLINE';
+    const el = document.getElementById('estado'); el.textContent = est.replace('_', ' '); el.className = 'estado ' + est;
+    document.getElementById('porta').textContent = u.portaAberta ? 'aberta' : 'fechada';
+    document.getElementById('rele').textContent = u.releLigado ? 'LIGADA' : 'desligada';
+    document.getElementById('ultima').textContent = fmtHora(u.recebidoEm);
+    grafico.data.labels = leituras.map(l => fmtHora(l.recebidoEm));
+    grafico.data.datasets[0].data = leituras.map(l => l.tempC);
+    grafico.data.datasets[1].data = leituras.map(() => 8);
+    grafico.data.datasets[2].data = leituras.map(() => 2);
+    grafico.update();
+  }
+
+  const alertas = await fetch('/api/alertas').then(json).catch(() => []);
+  document.getElementById('alertas').innerHTML = alertas.length ? `<table><tr><th>Tipo</th><th>Mensagem</th><th>Início</th><th></th></tr>${
+    alertas.slice(0, 8).map(a => `<tr><td>${a.tipo}</td><td>${a.mensagem}</td><td>${fmtHora(a.criadoEm)}</td>
+      <td><span class="tag ${a.resolvidoEm ? 'resolvido' : 'aberto'}">${a.resolvidoEm ? 'resolvido' : 'aberto'}</span></td></tr>`).join('')}</table>` : 'Nenhum alerta.';
+
+  const exc = await fetch(`/api/dispositivos/${deviceId}/excursoes`).then(json).catch(() => []);
+  document.getElementById('excursoes').innerHTML = exc.length ? `<table><tr><th>Tipo</th><th>Início</th><th>Duração</th><th>Extremo</th></tr>${
+    exc.slice(0, 8).map(e => `<tr><td>${e.tipo}</td><td>${fmtData(e.inicio)}</td><td>${e.duracaoS == null ? 'em andamento' : e.duracaoS + ' s'}</td>
+      <td>${e.tempExtrema == null ? '—' : e.tempExtrema.toFixed(1) + ' °C'}</td></tr>`).join('')}</table>` : 'Nenhuma excursão.';
+
+  const med = await fetch('/api/medicoes').then(json).catch(() => []);
+  const grupos = {};
+  med.forEach(m => { const k = `${m.tipo}|${m.componente}`; (grupos[k] ||= []).push(m.tempoMs); });
+  const linhas = Object.entries(grupos).map(([k, v]) => {
+    const [tipo, comp] = k.split('|');
+    const media = v.reduce((a, b) => a + b, 0) / v.length;
+    return `<tr><td>${comp}</td><td>${tipo === 'SENSOR' ? 'sensor' : 'atuador'}</td><td>${v.length}</td><td>${v.map(x => x.toFixed(0)).join(' / ')}</td><td><b>${media.toFixed(0)} ms</b></td></tr>`;
+  });
+  document.getElementById('resumo').innerHTML = linhas.length
+    ? `<table><tr><th>Componente</th><th>Tipo</th><th>n</th><th>Medidas (ms)</th><th>Média</th></tr>${linhas.join('')}</table>` : 'Nenhuma medição.';
+}
+
+async function comando(atuador, acao) {
+  if (!deviceId) { registrar('Nenhum dispositivo conectado ainda.'); return; }
+  const r = await fetch(`/api/dispositivos/${deviceId}/comandos`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ atuador, acao })
+  });
+  const corpo = await r.json().catch(() => ({}));
+  registrar(r.ok ? `Comando ${corpo.id} publicado: ${acao} ${atuador}` : `Falha: ${corpo.erro || r.status}`);
+}
+
+async function limparMedicoes() {
+  if (!confirm('Apagar todas as medições?')) return;
+  await fetch('/api/medicoes', { method: 'DELETE' });
+  registrar('Medições apagadas.');
+  atualizar();
+}
+
+atualizar();
+setInterval(atualizar, 2000);
+</script>
+</body>
+</html>

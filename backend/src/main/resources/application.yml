@@ -1,0 +1,31 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: coldchain-servidor
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/coldchain}
+    username: ${DB_USER:coldchain}
+    password: ${DB_PASSWORD:coldchain}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+
+coldchain:
+  mqtt:
+    # Broker público usado pelo Wokwi. Para testes locais: tcp://localhost:1883 (Mosquitto do docker-compose)
+    url: ${MQTT_URL:tcp://broker.hivemq.com:1883}
+    prefixo: coldchain-alvinho
+    client-id: ${MQTT_CLIENT_ID:coldchain-servidor}
+  watchdog:
+    # Tempo sem telemetria para gerar o alerta SEM_COMUNICACAO (20 s nos testes, 60 s em uso real)
+    limite-silencio-s: ${LIMITE_SILENCIO_S:20}
+    verificacao-ms: 5000
+
+logging:
+  level:
+    com.alvinho.coldchain: INFO

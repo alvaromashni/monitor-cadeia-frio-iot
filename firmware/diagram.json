@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "author": "Álvaro Mashni",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-ds18b20", "id": "temp1", "top": -110, "left": 200, "attrs": { "temperature": "5" } },
+    { "type": "wokwi-resistor", "id": "r_pullup", "top": -40, "left": 250, "rotate": 90, "attrs": { "value": "4700" } },
+    { "type": "wokwi-slide-switch", "id": "porta", "top": 40, "left": 220, "attrs": { "value": "", "bounce": "" } },
+    { "type": "wokwi-buzzer", "id": "buzzer", "top": 120, "left": 330, "attrs": { "volume": "0.3" } },
+    { "type": "wokwi-led", "id": "led_ok", "top": -20, "left": 400, "attrs": { "color": "green", "label": "Normal" } },
+    { "type": "wokwi-resistor", "id": "r_led", "top": 40, "left": 380, "rotate": 90, "attrs": { "value": "220" } },
+    { "type": "wokwi-relay-module", "id": "rele", "top": 230, "left": 200, "attrs": { "transistor": "npn" } },
+    { "type": "wokwi-led", "id": "led_carga", "top": 210, "left": 450, "attrs": { "color": "blue", "label": "Ventoinha (carga)" } },
+    { "type": "wokwi-resistor", "id": "r_carga", "top": 280, "left": 440, "rotate": 90, "attrs": { "value": "220" } }
+  ],
+  "connections": [
+    [ "esp:TX0", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX0", "$serialMonitor:TX", "", [] ],
+
+    [ "temp1:VCC", "esp:3V3", "red", [] ],
+    [ "temp1:GND", "esp:GND.1", "black", [] ],
+    [ "temp1:DQ", "esp:D4", "green", [] ],
+    [ "r_pullup:1", "temp1:VCC", "red", [] ],
+    [ "r_pullup:2", "temp1:DQ", "green", [] ],
+
+    [ "porta:2", "esp:D18", "gold", [] ],
+    [ "porta:1", "esp:GND.1", "black", [] ],
+
+    [ "buzzer:2", "esp:D19", "blue", [] ],
+    [ "buzzer:1", "esp:GND.1", "black", [] ],
+
+    [ "r_led:1", "esp:D2", "orange", [] ],
+    [ "r_led:2", "led_ok:A", "orange", [] ],
+    [ "led_ok:C", "esp:GND.1", "black", [] ],
+
+    [ "rele:IN", "esp:D23", "purple", [] ],
+    [ "rele:VCC", "esp:VIN", "red", [] ],
+    [ "rele:GND", "esp:GND.2", "black", [] ],
+    [ "rele:COM", "esp:VIN", "red", [] ],
+    [ "rele:NO", "r_carga:1", "red", [] ],
+    [ "r_carga:2", "led_carga:A", "red", [] ],
+    [ "led_carga:C", "esp:GND.2", "black", [] ]
+  ],
+  "dependencies": {}
+}
