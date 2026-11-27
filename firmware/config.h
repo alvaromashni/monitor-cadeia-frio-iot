@@ -13,8 +13,8 @@
 #define PINO_RELE    23   // entrada IN do módulo relé (nível alto = ligado)
 #define PINO_LED     2    // LED verde de estado normal
 
-// Nível lógico que liga o relé. O módulo especificado (e o "npn" do Wokwi) é ativo em nível alto.
-// Se o seu módulo físico for ativo em nível baixo, troque para LOW.
+// Nível lógico que liga o relé. O módulo especificado e o "npn" do Wokwi são ativos em nível alto
+// (confirmado na simulação). Só troque para LOW se o seu módulo FÍSICO for ativo em nível baixo.
 #define RELE_LIGADO   HIGH
 #define RELE_DESLIGADO LOW
 
@@ -54,7 +54,7 @@
 
 #define MQTT_HOST       "broker.hivemq.com"
 #define MQTT_PORTA      1883
-#define MQTT_KEEPALIVE_S 15
+#define MQTT_KEEPALIVE_S 60   // folga para o Wokwi, que roda mais devagar que o tempo real
 #define DISPOSITIVO_ID  "geladeira-01"
 #define TOPICO_BASE     "coldchain-alvinho/" DISPOSITIVO_ID "/"
 

@@ -10,5 +10,5 @@ public interface LeituraRepository extends JpaRepository<Leitura, UUID> {
 
     List<Leitura> findByDispositivoAndRecebidoEmAfterOrderByRecebidoEmAsc(Dispositivo dispositivo, Instant desde);
 
-    boolean existsByDispositivoAndSeq(Dispositivo dispositivo, long seq);
+    boolean existsByDispositivoAndSeqAndRecebidoEmAfter(Dispositivo dispositivo, long seq, Instant desde);
 }

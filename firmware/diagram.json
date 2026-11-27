@@ -35,9 +35,9 @@
     [ "led_ok:C", "esp:GND.1", "black", [] ],
 
     [ "rele:IN", "esp:D23", "purple", [] ],
-    [ "rele:VCC", "esp:VIN", "red", [] ],
+    [ "rele:VCC", "esp:3V3", "red", [] ],
     [ "rele:GND", "esp:GND.2", "black", [] ],
-    [ "rele:COM", "esp:VIN", "red", [] ],
+    [ "rele:COM", "esp:3V3", "red", [] ],
     [ "rele:NO", "r_carga:1", "red", [] ],
     [ "r_carga:2", "led_carga:A", "red", [] ],
     [ "led_carga:C", "esp:GND.2", "black", [] ]

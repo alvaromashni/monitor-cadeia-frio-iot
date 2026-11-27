@@ -160,7 +160,21 @@ async function comando(atuador, acao) {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ atuador, acao })
   });
   const corpo = await r.json().catch(() => ({}));
-  registrar(r.ok ? `Comando ${corpo.id} publicado: ${acao} ${atuador}` : `Falha: ${corpo.erro || r.status}`);
+  if (!r.ok) { registrar(`Falha: ${corpo.erro || r.status}`); return; }
+  registrar(`Comando ${corpo.id} publicado: ${acao} ${atuador}`);
+  if (acao !== 'testar') return;
+  // espera a confirmação (comandos/ack) aparecer como nova medição
+  const antes = (await fetch('/api/medicoes').then(json).catch(() => [])).length;
+  for (let i = 0; i < 30; i++) {
+    await new Promise(res => setTimeout(res, 1000));
+    const med = await fetch('/api/medicoes').then(json).catch(() => []);
+    if (med.length > antes) {
+      const m = med[med.length - 1];
+      registrar(`Confirmação do ESP32: ${m.componente} acionado, ${m.tempoMs.toFixed(0)} ms`);
+      return;
+    }
+  }
+  registrar(`Sem confirmação do ESP32 em 30 s para o comando ${corpo.id}`);
 }
 
 async function limparMedicoes() {

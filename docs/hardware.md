@@ -50,6 +50,7 @@ Não há peças impressas em 3D nem caixa: o protótipo foi validado em simulaç
 |---|---|
 | Reed switch MC-38 | chave deslizante (`wokwi-slide-switch`): esquerda = porta fechada, direita = aberta |
 | Ventoinha 5 V | LED azul "Ventoinha (carga)" ligado ao contato NO do relé |
+| Relé e carga alimentados pelo VIN (5 V) | relé e carga alimentados pelo 3V3, que é garantidamente alimentado na simulação (com o VIN, o LED da carga não acendia) |
 | Sonda DS18B20 | `wokwi-ds18b20`: clique no sensor e use o controle deslizante para mudar a temperatura |
 
 O Wokwi simula a oscilação mecânica (bouncing) da chave, o que testa o filtro de 50 ms do firmware.
