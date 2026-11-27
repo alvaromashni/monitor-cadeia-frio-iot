@@ -2,7 +2,7 @@
 
 ## Objetivo e preparação
 
-Validar firmware, MQTT, persistência e painel, mantendo os contratos de `context.md` e
+Validar firmware, MQTT, persistência e painel, mantendo os contratos descritos em
 `docs/comunicacao.md`. Executar no protótipo simulado, em modo de teste.
 
 1. Executar `mvn test` em `backend/`. Guardar o resultado e a data da execução.

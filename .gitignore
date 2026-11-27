@@ -14,3 +14,7 @@ Thumbs.db
 # Firmware compilado (Wokwi para VS Code / PlatformIO)
 .pio/
 build/
+# arquivos internos
+AGENTS.md
+context.md
+artigo/preencher_artigo.py
