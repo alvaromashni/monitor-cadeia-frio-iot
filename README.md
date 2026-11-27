@@ -9,8 +9,8 @@ de temperatura e avisa quando o dispositivo para de se comunicar.
 Trabalho da disciplina Objetos Inteligentes Conectados — Análise e Desenvolvimento de Sistemas,
 Universidade Presbiteriana Mackenzie. Alinhado ao ODS 3, meta 3.b (acesso a vacinas).
 
-- 🎥 Vídeo-demonstração: **[inserir link do YouTube]**
-- 🧪 Simulação no Wokwi: **[inserir link do projeto no Wokwi]**
+- 🎥 Vídeo de demonstração: **https://youtu.be/uM30Vcn2hjQ**
+- 🧪 Simulação no Wokwi: **https://wokwi.com/projects/481686085739890689**
 - 📄 Artigo: [`artigo/`](artigo/)
 
 ![Arquitetura](docs/imagens/arquitetura.png)

@@ -1,0 +1,44 @@
+2026-11-26T17:30:35.555Z DISP {"online":false} ultimoContato 2026-11-26T17:17:56.597430Z
+2026-11-26T17:30:35.563Z ALERTA SEM_COMUNICACAO criado 2026-11-26T17:18:18.420597Z resolvido null Nenhuma leitura recebida há mais de 20 s
+2026-11-26T17:30:35.563Z ALERTA SEM_COMUNICACAO criado 2026-11-26T17:17:43.376515Z resolvido 2026-11-26T17:17:55.791203Z Nenhuma leitura recebida há mais de 20 s
+2026-11-26T17:30:35.563Z ALERTA SEM_COMUNICACAO criado 2026-11-25T19:47:58.035449Z resolvido 2026-11-26T17:16:36.441418Z Nenhuma leitura recebida há mais de 20 s
+2026-11-26T17:30:35.563Z ALERTA TEMP_BAIXA criado 2026-11-25T19:46:34.846196Z resolvido 2026-11-25T19:47:28.502919Z Temperatura abaixo de +2 °C (0,0 °C); risco de congelamento
+2026-11-26T17:30:35.564Z ALERTA SEM_COMUNICACAO criado 2026-11-25T19:45:07.887456Z resolvido 2026-11-25T19:45:13.470522Z Nenhuma leitura recebida há mais de 20 s
+2026-11-26T17:30:35.564Z ALERTA TEMP_ALTA criado 2026-11-25T19:43:44.332888Z resolvido 2026-11-25T19:45:26.947429Z Temperatura acima de +8 °C (10,0 °C); refrigeração de emergência ligada
+2026-11-26T17:30:35.564Z ALERTA SEM_COMUNICACAO criado 2026-11-25T19:43:10.320624Z resolvido 2026-11-25T19:43:18.892013Z Broker informou que o dispositivo ficou offline (last will)
+2026-11-26T17:30:35.564Z ALERTA SEM_COMUNICACAO criado 2026-11-25T19:42:07.737718Z resolvido 2026-11-25T19:42:24.898560Z Nenhuma leitura recebida há mais de 20 s
+2026-11-26T17:30:35.564Z ALERTA PORTA_ABERTA criado 2026-11-25T19:40:30.445797Z resolvido 2026-11-25T19:41:23.933687Z Porta aberta além do tempo permitido
+2026-11-26T17:30:35.564Z ALERTA SEM_COMUNICACAO criado 2026-11-25T19:36:47.474085Z resolvido 2026-11-25T19:36:48.432206Z Nenhuma leitura recebida há mais de 20 s
+2026-11-26T17:30:47.794Z DISP {"online":true,"estado":"NORMAL","temp":5,"porta":false,"rele":false} ultimoContato 2026-11-26T17:30:47.640445Z
+2026-11-26T17:30:47.799Z ALERTA SEM_COMUNICACAO criado 2026-11-26T17:18:18.420597Z resolvido 2026-11-26T17:30:46.778577Z Nenhuma leitura recebida há mais de 20 s
+2026-11-26T17:39:14.441Z DISP {"online":true,"estado":"NORMAL","temp":5,"porta":true,"rele":false} ultimoContato 2026-11-26T17:39:14.112538Z
+2026-11-26T17:39:41.931Z DISP {"online":true,"estado":"NORMAL","temp":5,"porta":false,"rele":false} ultimoContato 2026-11-26T17:39:41.314708Z
+2026-11-26T17:40:35.795Z DISP {"online":true,"estado":"NORMAL","temp":5,"porta":true,"rele":false} ultimoContato 2026-11-26T17:40:35.395970Z
+2026-11-26T17:41:10.392Z ALERTA PORTA_ABERTA criado 2026-11-26T17:41:10.225789Z resolvido null Porta aberta além do tempo permitido
+2026-11-26T17:41:16.491Z DISP {"online":true,"estado":"PORTA_ABERTA","temp":5,"porta":true,"rele":false} ultimoContato 2026-11-26T17:41:16.194928Z
+2026-11-26T17:41:38.864Z ALERTA PORTA_ABERTA criado 2026-11-26T17:41:10.225789Z resolvido 2026-11-26T17:41:38.424893Z Porta aberta além do tempo permitido
+2026-11-26T17:41:44.959Z DISP {"online":true,"estado":"NORMAL","temp":5,"porta":false,"rele":false} ultimoContato 2026-11-26T17:41:44.139384Z
+2026-11-26T17:41:58.182Z DISP {"online":true,"estado":"NORMAL","temp":10,"porta":false,"rele":false} ultimoContato 2026-11-26T17:41:58.010453Z
+2026-11-26T17:42:47.002Z ALERTA TEMP_ALTA criado 2026-11-26T17:42:46.579554Z resolvido null Temperatura acima de +8 °C (10,0 °C); refrigeração de emergência ligada
+2026-11-26T17:42:53.107Z DISP {"online":true,"estado":"TEMP_ALTA","temp":10,"porta":false,"rele":true} ultimoContato 2026-11-26T17:42:52.935428Z
+2026-11-26T17:43:24.640Z DISP {"online":true,"estado":"TEMP_ALTA","temp":7.81,"porta":false,"rele":true} ultimoContato 2026-11-26T17:43:23.701371Z
+2026-11-26T17:44:34.780Z ALERTA TEMP_ALTA criado 2026-11-26T17:42:46.579554Z resolvido 2026-11-26T17:44:34.010835Z Temperatura acima de +8 °C (10,0 °C); refrigeração de emergência ligada
+2026-11-26T17:44:39.854Z DISP {"online":true,"estado":"NORMAL","temp":7.5,"porta":false,"rele":false} ultimoContato 2026-11-26T17:44:39.770023Z
+2026-11-26T17:45:07.308Z DISP {"online":true,"estado":"NORMAL","temp":5,"porta":false,"rele":false} ultimoContato 2026-11-26T17:45:07.081170Z
+2026-11-26T17:45:34.770Z DISP {"online":true,"estado":"NORMAL","temp":9,"porta":false,"rele":false} ultimoContato 2026-11-26T17:45:34.272142Z
+2026-11-26T17:46:02.217Z DISP {"online":true,"estado":"NORMAL","temp":5,"porta":false,"rele":false} ultimoContato 2026-11-26T17:46:01.353395Z
+2026-11-26T17:47:36.720Z DISP {"online":true,"estado":"NORMAL","temp":0,"porta":false,"rele":false} ultimoContato 2026-11-26T17:47:35.787743Z
+2026-11-26T17:48:24.499Z ALERTA TEMP_BAIXA criado 2026-11-26T17:48:24.022392Z resolvido null Temperatura abaixo de +2 °C (0,0 °C); risco de congelamento
+2026-11-26T17:48:30.586Z DISP {"online":true,"estado":"TEMP_BAIXA","temp":0,"porta":false,"rele":false} ultimoContato 2026-11-26T17:48:30.440236Z
+2026-11-26T17:49:16.357Z DISP {"online":true,"estado":"TEMP_BAIXA","temp":2.19,"porta":false,"rele":false} ultimoContato 2026-11-26T17:49:15.986530Z
+2026-11-26T17:49:49.904Z ALERTA TEMP_BAIXA criado 2026-11-26T17:48:24.022392Z resolvido 2026-11-26T17:49:48.988094Z Temperatura abaixo de +2 °C (0,0 °C); risco de congelamento
+2026-11-26T17:50:01.080Z DISP {"online":true,"estado":"NORMAL","temp":5,"porta":false,"rele":false} ultimoContato 2026-11-26T17:50:00.406776Z
+2026-11-26T17:50:54.977Z DISP {"online":true,"estado":"NORMAL","temp":5,"porta":false,"rele":true} ultimoContato 2026-11-26T17:50:54.110868Z
+2026-11-26T17:51:08.198Z DISP {"online":true,"estado":"NORMAL","temp":5,"porta":false,"rele":false} ultimoContato 2026-11-26T17:51:07.886768Z
+2026-11-26T17:52:19.366Z DISP {"online":true,"estado":"NORMAL","temp":7,"porta":false,"rele":false} ultimoContato 2026-11-26T17:52:18.396371Z
+2026-11-26T17:52:32.571Z DISP {"online":true,"estado":"NORMAL","temp":5,"porta":true,"rele":false} ultimoContato 2026-11-26T17:52:32.178186Z
+2026-11-26T17:53:00.017Z DISP {"online":true,"estado":"NORMAL","temp":5,"porta":false,"rele":false} ultimoContato 2026-11-26T17:52:59.181143Z
+2026-11-26T17:54:30.534Z DISP {"online":false,"estado":"NORMAL","temp":5,"porta":false,"rele":false} ultimoContato 2026-11-26T17:54:07.974974Z
+2026-11-26T17:54:30.541Z ALERTA SEM_COMUNICACAO criado 2026-11-26T17:54:30.415975Z resolvido null Nenhuma leitura recebida há mais de 20 s
+2026-11-26T17:55:58.048Z DISP {"online":true,"estado":"NORMAL","temp":5,"porta":false,"rele":false} ultimoContato 2026-11-26T17:55:57.815941Z
+2026-11-26T17:55:58.053Z ALERTA SEM_COMUNICACAO criado 2026-11-26T17:54:30.415975Z resolvido 2026-11-26T17:55:57.818924Z Nenhuma leitura recebida há mais de 20 s

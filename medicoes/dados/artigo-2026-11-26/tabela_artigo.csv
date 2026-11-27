@@ -1,0 +1,26 @@
+Núm. medida,Sensor/atuador,Tempo de resposta (ms)
+1,Sensor de temperatura DS18B20,171
+2,Sensor de temperatura DS18B20,272
+3,Sensor de temperatura DS18B20,171
+4,Sensor de temperatura DS18B20,173
+Média,Sensor de temperatura DS18B20,197
+1,Sensor de porta MC-38,163
+2,Sensor de porta MC-38,171
+3,Sensor de porta MC-38,130
+4,Sensor de porta MC-38,170
+Média,Sensor de porta MC-38,158
+1,Módulo relé,673
+2,Módulo relé,643
+3,Módulo relé,737
+4,Módulo relé,841
+Média,Módulo relé,724
+1,Buzzer,640
+2,Buzzer,688
+3,Buzzer,630
+4,Buzzer,649
+Média,Buzzer,652
+1,LED,637
+2,LED,708
+3,LED,670
+4,LED,635
+Média,LED,662

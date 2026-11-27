@@ -1,0 +1,6 @@
+componente,tipo,n,media_ms,desvio_ms,min_ms,max_ms
+temperatura,SENSOR,4,196.8,50.2,171.0,272.0
+porta,SENSOR,4,158.5,19.3,130.0,171.0
+rele,ATUADOR,4,723.5,87.6,643.0,841.0
+buzzer,ATUADOR,4,651.8,25.4,630.0,688.0
+led,ATUADOR,4,662.5,34.3,635.0,708.0
